@@ -1,7 +1,9 @@
 # Digital Hobbyverse — MVP Brief
 
-**Status:** Original product brief and staged acceptance criteria  
-**Updated:** 2026-12-04  
+**Status:** Original product brief and staged acceptance criteria
+
+**Updated:** 2026-12-04
+
 **Purpose:** Define what the first testable product should prove before building the full platform.
 
 **Deployment and coding boundary:** ChatGPT Sites is the intended deployment target and is expected to provide the hosted frontend/backend environment. This repository should avoid dependencies on separately operated infrastructure. The original handoff was source-only. The follow-up authorizes builds, a private Sites preview and Gate 0–1 verification. See [the current build and device checklist](GATE_0_1.md).
