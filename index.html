@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="apple-touch-icon" href="/icons/hobbyverse-192.png">
+    <meta name="theme-color" content="#171b19" />
+    <meta name="description" content="Một xưởng mô hình số, nơi bạn tự tay hoàn thiện tác phẩm 3D." />
+    <link rel="icon" type="image/svg+xml" href="/icons/hobbyverse.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Hobbyverse" />
+    <title>WHM Hobbyverse — Xưởng mô hình 3D</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Digital Hobbyverse">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>HOBBYVERSE</span>
+          <span class="wordmark-divider"></span>
+          <span class="wordmark-section">FIELD WORKSHOP</span>
+        </a>
+        <div class="topbar-meta">
+          <span class="prototype-pill"><span class="status-dot"></span> GATE 0–1</span>
+          <button id="install-button" class="install-button" type="button" hidden>Cài lên màn hình</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="model-stage" aria-label="Khu vực mô hình 3D">
+          <div class="stage-heading">
+            <div>
+              <div class="eyebrow">XƯỞNG MÔ HÌNH</div>
+              <h1 id="model-title">WHM <em>Hobbyverse</em></h1>
+            </div>
+            <div class="model-tag"><span class="model-tag-dot"></span> MÔ HÌNH 3D</div>
+          </div>
+
+          <div id="canvas-wrap" class="canvas-wrap">
+            <canvas id="scene" aria-label="Mô hình tank 3D. Dùng một ngón để sơn hoặc xoay, hai ngón để xoay và phóng to."></canvas>
+            <div class="stage-corner stage-corner-top-left"><span class="corner-cross">+</span> WORKBENCH 01</div>
+            
+            <div class="stage-caption">
+              <span class="caption-index">A</span>
+              <span><strong id="model-caption"></strong><small id="model-reference"></small></span>
+            </div>
+            <div id="gesture-toast" class="gesture-toast" aria-live="polite">Một ngón để sơn · Hai ngón để xoay / zoom</div>
+            <div class="stage-footer"><span id="stage-gesture-left">ONE FINGER TO PAINT</span><span class="stage-footer-line"></span><span id="stage-gesture-right">TWO FINGERS TO ORBIT / ZOOM</span></div>
+          </div>
+
+          <div class="stage-notes">
+            <span><span class="note-bullet"></span> Nét sơn bám lên bề mặt 3D</span>
+            <span id="connection-status">Đang dùng trên thiết bị này</span>
+          </div>
+        </section>
+
+        <aside class="tool-panel" aria-label="Công cụ lắp và sơn">
+          <div class="panel-header">
+            <div class="eyebrow">WORKSHOP <span class="eyebrow-muted">/ 00</span></div>
+            <div class="save-indicator"><span id="save-dot" class="save-dot"></span><span id="save-status" aria-live="polite">Đang mở project…</span></div>
+          </div>
+
+          <div class="tool-section maker-controls">
+            <label for="blueprint">Mẫu mô hình</label>
+            <select id="blueprint">
+              <option value="t34-85">T-34/85</option>
+              <option value="t14-armata">T-14 Armata</option>
+              <option value="prototype-tank-01">Phôi thử nghiệm</option>
+            </select>
+            <details id="assembly-panel" open>
+              <summary>Lắp ráp và chỉnh góc</summary>
+              <fieldset id="assembly-parts">
+                <legend>Các cụm đã lắp</legend>
+              </fieldset>
+              <label class="pose-control" for="turret-yaw">Xoay tháp <output id="turret-angle">0°</output></label>
+              <input id="turret-yaw" type="range" min="-180" max="180" value="0">
+              <label class="pose-control" for="barrel-pitch">Nâng hạ nòng <output id="barrel-angle">0°</output></label>
+              <input id="barrel-pitch" type="range" min="-5" max="15" value="0">
+            </details>
+            <p id="assembly-status" role="status" class="mode-hint"></p>
+          </div>
+
+          <div class="tool-section mode-section">
+            <div class="section-label"><span>THAO TÁC</span><span class="section-number">01</span></div>
+            <div class="mode-switch" role="group" aria-label="Chọn chế độ tương tác">
+              <button id="paint-mode" class="mode-button is-active" type="button" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13.9 2.8 3.3 3.3-8.9 8.9-4.1.8.8-4.1 8.9-8.9Z"/><path d="m12.2 4.5 3.3 3.3M4.5 12.2l3.3 3.3M3.8 16.2l1.2-1.2"/></svg>
+                <span>Sơn</span>
+                <kbd>1 ngón</kbd>
+              </button>
+              <button id="orbit-mode" class="mode-button" type="button" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5a6 6 0 0 1 10.4-2L17 8M15.5 12.5a6 6 0 0 1-10.4 2L3 12"/><path d="M17 4.7V8h-3.3M3 15.3V12h3.3"/></svg>
+                <span>Xoay</span>
+                <kbd>1 ngón</kbd>
+              </button>
+            </div>
+            <div class="paint-controls">
+              <label for="paint-technique">Kỹ thuật</label>
+              <select id="paint-technique">
+                <option value="brush">Cọ thường</option>
+                <option value="wash">Wash · đọng ở mép</option>
+              </select>
+              <div class="history-actions" role="group" aria-label="Lịch sử nét sơn">
+                <button type="button" class="secondary-button" id="undo-stroke" disabled>Hoàn tác</button>
+                <button type="button" class="secondary-button" id="redo-stroke" disabled>Làm lại</button>
+              </div>
+            </div>
+            <p id="mode-hint" class="mode-hint">Chạm và kéo trên mô hình để sơn. Dùng hai ngón để đổi góc nhìn.</p>
+          </div>
+
+          <div class="tool-section palette-section">
+            <div class="section-label"><span>BẢNG MÀU</span><span class="section-number">02</span></div>
+            <div class="palette" role="group" aria-label="Màu sơn">
+              <button class="swatch is-selected" style="--swatch:#d8a35c" data-color="#d8a35c" aria-label="Vàng đất" aria-pressed="true" type="button"><span></span></button>
+              <button class="swatch" style="--swatch:#d26449" data-color="#d26449" aria-label="Đỏ gạch" aria-pressed="false" type="button"><span></span></button>
+              <button class="swatch" style="--swatch:#d5d0bd" data-color="#d5d0bd" aria-label="Ngà" aria-pressed="false" type="button"><span></span></button>
+              <button class="swatch" style="--swatch:#91a88b" data-color="#91a88b" aria-label="Xanh nhạt" aria-pressed="false" type="button"><span></span></button>
+              <button class="swatch" style="--swatch:#232826" data-color="#232826" aria-label="Than" aria-pressed="false" type="button"><span></span></button>
+              <label class="custom-color" title="Chọn màu tùy ý">
+                <input id="custom-color" type="color" value="#d8a35c" aria-label="Chọn màu sơn tùy ý" />
+                <span aria-hidden="true">+</span>
+              </label>
+            </div>
+            <div class="selected-color"><span id="selected-color-dot"></span><span id="selected-color-name">VÀNG ĐẤT</span><span class="selected-color-code" id="selected-color-code">#D8A35C</span></div>
+          </div>
+
+          <div class="tool-section sliders-section">
+            <div class="section-label"><span>ĐỘ CHÍNH XÁC</span><span class="section-number">03</span></div>
+            <label class="range-control" for="brush-size">
+              <span class="range-label"><span>Kích thước cọ</span><output id="size-output">0.10</output></span>
+              <input id="brush-size" type="range" min="0.03" max="0.28" step="0.01" value="0.10" />
+              <span class="range-ends"><span>CHI TIẾT</span><span>MẢNG LỚN</span></span>
+            </label>
+            <label class="range-control opacity-control" for="brush-opacity">
+              <span class="range-label"><span>Độ phủ</span><output id="opacity-output">78%</output></span>
+              <input id="brush-opacity" type="range" min="0.15" max="1" step="0.01" value="0.78" />
+              <span class="range-ends"><span>MỎNG</span><span>ĐẬM</span></span>
+            </label>
+          </div>
+
+          <div class="tool-section project-section">
+            <div class="section-label"><span>PROJECT LOCAL</span><span class="section-number">04</span></div>
+            <div class="project-card">
+              <div class="project-icon" aria-hidden="true"><span></span></div>
+              <div class="project-copy"><strong id="project-title">Project local</strong><span>Lưu tự động trên trình duyệt</span></div>
+              <span class="local-badge">LOCAL</span>
+            </div>
+            <div class="project-actions">
+              <button id="export-project" class="secondary-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V2.8M6.4 6.4 10 2.8l3.6 3.6M3 11.7v4.5c0 .7.6 1.3 1.3 1.3h11.4c.7 0 1.3-.6 1.3-1.3v-4.5"/></svg>
+                Xuất bản sao
+              </button>
+              <button id="import-project" class="icon-button" type="button" aria-label="Nhập bản sao project" title="Nhập bản sao">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 7.5v9.7M6.4 13.6 10 17.2l3.6-3.6M3 8.3V3.8c0-.7.6-1.3 1.3-1.3h11.4c.7 0 1.3.6 1.3 1.3v4.5"/></svg>
+              </button>
+              <input id="import-file" type="file" accept="application/json,.json" hidden />
+            </div>
+            <p class="storage-note">Project được lưu trên trình duyệt này. Xuất bản sao để tự giữ một file dự phòng.</p>
+          </div>
+
+          <div class="panel-bottom-note"><span class="bottom-note-mark">✳</span> Một mô hình thử nghiệm. Mọi nét sơn do bạn tạo.</div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>WHM HOBBYVERSE <i>·</i> XƯỞNG MÔ HÌNH</span>
+        
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
